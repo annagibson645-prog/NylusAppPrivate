@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 // app/tones/page.tsx — "Tomes of Interest": the Kindle-highlights Index.
 // Landing screen is a "cabinet" of the vault's domains (animated sigil per
@@ -107,7 +108,7 @@ export default function TomesPage() {
 
   useEffect(() => {
     let alive = true;
-    fetch("/data/highlights.json")
+    fetch(withBase("/data/highlights.json"))
       .then((r) => r.json())
       .then((raw: RawBook[]) => {
         if (!alive) return;

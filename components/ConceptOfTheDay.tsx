@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { SearchItem } from "@/lib/types";
@@ -32,7 +33,7 @@ export default function ConceptOfTheDay() {
   const [concept, setConcept] = useState<SearchItem | null>(null);
 
   useEffect(() => {
-    fetch("/data/search-index.json")
+    fetch(withBase("/data/search-index.json"))
       .then((r) => r.json())
       .then((items: SearchItem[]) => {
         const pool = items.filter((i) => i.type === "concept" || i.type === "hub");

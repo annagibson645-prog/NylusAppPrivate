@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import { idsOfFile, loadVaultJSON } from "@/lib/vault-json";
 import { readFileSync } from "fs";
 import path from "path";
@@ -63,7 +64,7 @@ function renderContent(raw: string, nodeTypes: Map<string, string>): string {
       const display = alias?.trim() || target.split("/").pop() || target;
       const slug = slugFromWikilink(target);
       if (nodeTypes.has(slug)) {
-        return `<a href="${routeForType(nodeTypes.get(slug)!, slug)}" class="void-link">${display}</a>`;
+        return `<a href="${withBase(routeForType(nodeTypes.get(slug)!, slug))}" class="void-link">${display}</a>`;
       }
       return `<span class="void-link-broken" title="Not in vault: ${target}">${display}</span>`;
     }

@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import NavG from "@/components/NavG";
@@ -149,7 +150,7 @@ export default function CollisionsPage() {
   const [sortBy, setSortBy] = useState<"pressure" | "date" | "alpha">("pressure");
 
   useEffect(() => {
-    fetch("/data/collisions.json")
+    fetch(withBase("/data/collisions.json"))
       .then((r) => r.json())
       .then((data: VaultNode[]) => setAllNodes(data.filter((n) => n.type === "collision")));
   }, []);

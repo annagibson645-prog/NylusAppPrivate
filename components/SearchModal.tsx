@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Fuse from "fuse.js";
@@ -21,7 +22,7 @@ export default function SearchModal({ open, onClose }: Props) {
 
   // Load index once
   useEffect(() => {
-    fetch("/data/search-index.json")
+    fetch(withBase("/data/search-index.json"))
       .then((r) => r.json())
       .then((data: SearchItem[]) => {
         setIndex(data);

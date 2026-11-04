@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 // app/sparks/page.tsx — the Sparks list.
 // "Illuminated Index × Subtype Lens": two-pane Council-style index (sticky rail +
@@ -98,7 +99,7 @@ export default function SparksPage() {
 
   useEffect(() => {
     let alive = true;
-    fetch("/data/sparks.json")
+    fetch(withBase("/data/sparks.json"))
       .then((r) => r.json())
       .then((raw: any[]) => {
         if (!alive) return;
@@ -114,7 +115,7 @@ export default function SparksPage() {
       })
       .catch(() => { if (alive) setLoaded(true); });
     // essays.json → which sparks were developed into essays (empty until essays exist)
-    fetch("/data/essays.json")
+    fetch(withBase("/data/essays.json"))
       .then((r) => r.json())
       .then((rows: any[]) => { if (alive) setEssays(Array.isArray(rows) ? rows : []); })
       .catch(() => {});

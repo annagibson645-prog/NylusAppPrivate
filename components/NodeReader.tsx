@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 import { marked } from "marked";
 import { useState, useEffect, useRef } from "react";
@@ -42,7 +43,7 @@ function renderContent(raw: string, nodeTypes: Map<string, string>): string {
       const display = alias?.trim() || target.split("/").pop() || target;
       const slug = slugFromWikilink(target);
       if (nodeTypes.has(slug)) {
-        const href = routeForType(nodeTypes.get(slug)!, slug);
+        const href = withBase(routeForType(nodeTypes.get(slug)!, slug));
         return `<a href="${href}" class="void-link">${display}</a>`;
       }
       return `<span class="void-link-broken" title="Not in vault: ${target}">${display}</span>`;
@@ -225,7 +226,7 @@ export default function NodeReader({ node, backlinkedNodes, nodeTypes, domainSib
     const wanted = new URLSearchParams(window.location.search).get("hub");
     if (!wanted || wanted === hubNav?.id) { setHubOverride(null); return; }
     let cancelled = false;
-    fetch(`/data/${hubNavFile(wanted)}`)
+    fetch(withBase(`/data/${hubNavFile(wanted)}`))
       .then((r) => (r.ok ? r.json() : null))
       .then((nav: HubNavFile | null) => {
         if (cancelled || !nav) return;

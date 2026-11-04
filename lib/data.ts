@@ -1,6 +1,7 @@
+import { withBase } from "./base-path";
 import type { VaultNode, GraphData, SearchItem, TimelineEntry, VaultStats } from "./types";
 
-const BASE = "/data";
+const BASE = withBase("/data");
 
 class DataFetchError extends Error {
   constructor(

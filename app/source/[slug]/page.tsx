@@ -4,6 +4,7 @@ import path from "path";
 import { notFound } from "next/navigation";
 import type { VaultNode, GraphData } from "@/lib/types";
 import NodeReader from "@/components/NodeReader";
+import { wikilinkSlugs } from "@/lib/wikilinks";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -29,7 +30,13 @@ export default async function SourcePage({ params }: { params: Promise<{ slug: s
   const node: VaultNode = { ...slimNode, content };
 
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
-  const nodeTypes = new Map(nodes.map((n) => [n.id, n.type]));
+  // Only the targets this note links to; the full table is ~16k entries and
+  // was being serialized into every page.
+  const nodeTypes = new Map<string, string>();
+  for (const id of wikilinkSlugs(content)) {
+    const t = nodeMap.get(id)?.type;
+    if (t) nodeTypes.set(id, t);
+  }
   const backlinkedNodes = node.backlinks.flatMap((id) => nodeMap.has(id) ? [nodeMap.get(id)!] : []);
 
   return <NodeReader node={node} backlinkedNodes={backlinkedNodes} nodeTypes={nodeTypes} />;

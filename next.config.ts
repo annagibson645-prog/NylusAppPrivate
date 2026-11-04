@@ -1,6 +1,22 @@
 import type { NextConfig } from "next";
 
+// GitHub Pages build: every route is already static, so export it as plain
+// files under /<repo-name>. Vercel and local dev leave GITHUB_PAGES unset and
+// behave exactly as before.
+const pages = process.env.GITHUB_PAGES === "true";
+
 const nextConfig: NextConfig = {
+  ...(pages && {
+    output: "export" as const,
+    basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+    trailingSlash: true,
+    images: { unoptimized: true },
+    // ~16k pages; set BUILD_CPUS to cap workers on a low-memory machine.
+    ...(process.env.BUILD_CPUS && {
+      experimental: { cpus: Number(process.env.BUILD_CPUS) },
+    }),
+  }),
+
   serverExternalPackages: ["gray-matter"],
 
   // Every route reads public/data through lib/vault-json.ts, and the path it

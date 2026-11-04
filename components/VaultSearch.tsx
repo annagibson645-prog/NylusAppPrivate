@@ -1,4 +1,5 @@
 'use client';
+import { withBase } from "@/lib/base-path";
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
@@ -42,7 +43,7 @@ let _fetchPromise: Promise<SearchEntry[]> | null = null;
 function loadIndex(): Promise<SearchEntry[]> {
   if (_cachedIndex) return Promise.resolve(_cachedIndex);
   if (_fetchPromise) return _fetchPromise;
-  _fetchPromise = fetch('/data/search-index.json')
+  _fetchPromise = fetch(withBase('/data/search-index.json'))
     .then(r => r.json())
     .then((data: SearchEntry[]) => { _cachedIndex = data; return data; });
   return _fetchPromise;

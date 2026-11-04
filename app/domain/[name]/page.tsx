@@ -1,4 +1,14 @@
 import { redirect } from "next/navigation";
-export default function Page({ params }: { params: { name: string } }) {
-  redirect(`/hubs?domain=${params.name}`);
+import { domainNames } from "@/lib/vault-json";
+
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return domainNames().map((name) => ({ name }));
+}
+
+export default async function Page({ params }: { params: Promise<{ name: string }> }) {
+  const { name } = await params;
+  redirect(`/hubs?domain=${name}`);
 }

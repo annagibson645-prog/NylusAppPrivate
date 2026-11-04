@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,7 +11,7 @@ export default function GlobalSidebar() {
   const [stats, setStats] = useState<VaultStats | null>(null);
 
   useEffect(() => {
-    fetch("/data/stats.json").then((r) => r.json()).then(setStats);
+    fetch(withBase("/data/stats.json")).then((r) => r.json()).then(setStats);
   }, []);
 
   const navLinks = [
