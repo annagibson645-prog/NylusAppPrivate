@@ -74,6 +74,17 @@ const themeInitScript = `
 })();
 `;
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+// Registers the service worker that makes the site installable on a phone.
+const swScript = `
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('${base}/sw.js', { scope: '${base}/' }).catch(function () {});
+  });
+}
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const fontVars = [
     spaceGrotesk.variable,
@@ -89,6 +100,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* No-flash theme init — runs before paint, sets data-theme on <html>. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <link rel="icon" href={`${base}/icons/icon.svg`} type="image/svg+xml" />
+        <link rel="icon" href={`${base}/icons/favicon-32.png`} sizes="32x32" type="image/png" />
+        <link rel="apple-touch-icon" href={`${base}/icons/apple-touch-icon.png`} />
+        <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+        <meta name="theme-color" content="#0e0d14" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="NylusS" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <script dangerouslySetInnerHTML={{ __html: swScript }} />
       </head>
       <body style={{ margin: 0, padding: 0, height: "100%" }}>
         {children}
